@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tax Calculator – FY 2025-26</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #111;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input[type="number"], select {
+      padding: 9px 11px;
+      font-size: 14px;
+      border: 1px solid #bbb;
+      border-radius: 5px;
+      outline: none;
+      width: 100%;
+      color: #111;
+    }
+
+    input:focus, select:focus {
+      border-color: #555;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      background: #333;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    button:hover { background: #111; }
+
+    .error-msg {
+      font-size: 12px;
+      color: #c0392b;
+      display: none;
+    }
+
+    .result {
+      margin-top: 20px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .result-header {
+      background: #333;
+      color: white;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 9px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      color: #333;
+    }
+
+    .result-row:last-child { border-bottom: none; }
+
+    .result-row .val { font-weight: 600; }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #ddd;
+    }
+
+    .rebate-badge {
+      display: none;
+      background: #f0f0f0;
+      border: 1px solid #bbb;
+      color: #222;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 5px;
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Income Tax Calculator — FY 2025-26</h1>
+
+  <div class="form-group">
+    <label for="income">Annual Income (₹)</label>
+    <input type="number" id="income" placeholder="e.g. 1200000" min="0" />
+    <span class="error-msg" id="income-error">Please enter a valid income amount.</span>
+  </div>
+
+  <div class="form-group">
+    <label for="regime">Tax Regime</label>
+    <select id="regime">
+      <option value="new">New Regime (Default)</option>
+      <option value="old">Old Regime</option>
+    </select>
+  </div>
+
+  <button onclick="calculateTax()">Calculate Tax</button>
+
+  <div class="rebate-badge" id="rebateBadge">
+    Section 87A Rebate Applied — Tax Payable is ₹0
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-header" id="resultHeader">Tax Breakdown</div>
+    <div class="result-body">
+      <div class="result-row">
+        <span>Gross Income</span>
+        <span class="val" id="r-income"></span>
+      </div>
+      <div class="result-row">
+        <span>Tax (before cess)</span>
+        <span class="val" id="r-tax"></span>
+      </div>
+      <div class="result-row">
+        <span>Health &amp; Education Cess (4%)</span>
+        <span class="val" id="r-cess"></span>
+      </div>
+      <hr class="divider">
+      <div class="result-row">
+        <span><strong>Total Tax Payable</strong></span>
+        <span class="val" id="r-total"></span>
+      </div>
+      <div class="result-row">
+        <span><strong>Net Take-Home</strong></span>
+        <span class="val" id="r-net"></span>
+      </div>
+      <div class="result-row">
+        <span>Effective Tax Rate</span>
+        <span class="val" id="r-rate"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fmt(amount) {
+    return "₹" + Math.round(amount).toLocaleString("en-IN");
+  }
+
+  async function calculateTax() {
+    const incomeInput = document.getElementById("income");
+    const errorMsg    = document.getElementById("income-error");
+    const income      = parseFloat(incomeInput.value);
+
+    if (!income || income < 0) {
+      errorMsg.style.display = "block";
+      document.getElementById("result").style.display = "none";
+      document.getElementById("rebateBadge").style.display = "none";
+      return;
+    }
+
+    errorMsg.style.display = "none";
+
+    const regime = document.getElementById("regime").value;
+
+    try {
+      const res  = await fetch("/api/tax/calculate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ income, regime })
+      });
+      const data = await res.json();
+
+      document.getElementById("r-income").textContent = fmt(data.income);
+      document.getElementById("r-tax").textContent    = fmt(data.taxBeforeCess);
+      document.getElementById("r-cess").textContent   = fmt(data.cess);
+      document.getElementById("r-total").textContent  = fmt(data.totalTax);
+      document.getElementById("r-net").textContent    = fmt(data.netIncome);
+      document.getElementById("r-rate").textContent   = data.effectiveRate + "%";
+
+      const label = regime === "new" ? "New Regime — FY 2025-26" : "Old Regime — FY 2025-26";
+      document.getElementById("resultHeader").textContent = "Tax Breakdown · " + label;
+
+      document.getElementById("rebateBadge").style.display = data.rebateApplied ? "block" : "none";
+      document.getElementById("result").style.display = "block";
+
+    } catch (err) {
+      alert("Could not connect to Spring Boot. Make sure the server is running on port 8080.");
+    }
+  }
+</script>
+
+</body>
+</html>

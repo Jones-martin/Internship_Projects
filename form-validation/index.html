@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Validation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="container">
+      <h1>Sign Up Form</h1>
+      <p class="subtitle">Fill in the details below. All fields are required.</p>
+
+      <form id="signupForm" novalidate>
+
+        <div class="form-group" id="fg-name">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" />
+          <span class="error" id="fullName-error"></span>
+        </div>
+
+        <div class="form-group" id="fg-email">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" />
+          <span class="error" id="email-error"></span>
+        </div>
+
+        <div class="form-group" id="fg-phone">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="e.g. 9876543210" />
+          <span class="error" id="phone-error"></span>
+        </div>
+
+        <div class="form-group" id="fg-password">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Min 8 characters" />
+          <span class="error" id="password-error"></span>
+          <div class="strength-bar-wrap">
+            <div class="strength-bar" id="strengthBar"></div>
+          </div>
+          <small id="strengthText" class="strength-text"></small>
+        </div>
+
+        <div class="form-group" id="fg-confirm">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Re-enter your password" />
+          <span class="error" id="confirm-error"></span>
+        </div>
+
+        <div class="form-group checkbox-group" id="fg-terms">
+          <label class="check-label">
+            <input type="checkbox" id="terms" />
+            I agree to the Terms and Conditions
+          </label>
+          <span class="error" id="terms-error"></span>
+        </div>
+
+        <button type="submit" id="submitBtn">Submit</button>
+
+      </form>
+
+      <div class="success-box" id="successBox" style="display:none;">
+        <h2>✅ Registration Successful!</h2>
+        <p>Your form was submitted successfully.</p>
+        <button id="resetBtn">Go Back</button>
+      </div>
+
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

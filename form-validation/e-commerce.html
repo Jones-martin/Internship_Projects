@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce UI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#222;
+}
+
+header{
+    width:100%;
+    background:#ffffff;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    color:#2563eb;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin-left:28px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#2563eb;
+}
+
+.hero{
+    min-height:90vh;
+    background:linear-gradient(to right,#2563eb,#7c3aed);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:60px 7%;
+    color:white;
+}
+
+.hero-text{
+    width:50%;
+}
+
+.hero-text h1{
+    font-size:68px;
+    line-height:82px;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:18px;
+    line-height:32px;
+    margin-bottom:35px;
+}
+
+.hero-buttons button{
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    margin-right:15px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.shop-btn{
+    background:white;
+    color:#2563eb;
+    font-weight:600;
+}
+
+.shop-btn:hover{
+    transform:scale(1.05);
+}
+
+.offer-btn{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+}
+
+.offer-btn:hover{
+    background:white;
+    color:#2563eb;
+}
+
+.hero img{
+    width:420px;
+}
+
+.features{
+    padding:80px 7%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.feature-card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-card h3{
+    margin:15px 0;
+    color:#2563eb;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:45px;
+}
+
+.products{
+    padding:0 7% 90px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.product-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.product-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.product-content{
+    padding:22px;
+}
+
+.product-content h3{
+    margin-bottom:10px;
+}
+
+.rating{
+    color:orange;
+    margin-bottom:10px;
+}
+
+.description{
+    color:#666;
+    font-size:14px;
+    line-height:24px;
+    margin-bottom:16px;
+}
+
+.price{
+    font-size:28px;
+    font-weight:700;
+    color:#2563eb;
+    margin-bottom:18px;
+}
+
+.product-content button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.product-content button:hover{
+    background:#1d4ed8;
+}
+
+.categories{
+    padding:20px 7% 90px;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.category-card{
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 5px 18px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+}
+
+.category-card h3{
+    margin-top:15px;
+    color:#2563eb;
+}
+
+.newsletter{
+    margin:0 7% 80px;
+    background:linear-gradient(to right,#111827,#374151);
+    padding:60px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+}
+
+.newsletter h2{
+    font-size:42px;
+    margin-bottom:18px;
+}
+
+.newsletter p{
+    margin-bottom:28px;
+    font-size:18px;
+}
+
+.newsletter input{
+    width:320px;
+    max-width:90%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    margin-right:10px;
+    outline:none;
+}
+
+.newsletter button{
+    padding:15px 28px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    padding:60px 7%;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.footer-box h3{
+    margin-bottom:20px;
+}
+
+.footer-box p,
+.footer-box a{
+    display:block;
+    color:#d1d5db;
+    text-decoration:none;
+    line-height:30px;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:35px;
+    padding-top:20px;
+    border-top:1px solid #374151;
+}
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text{
+    width:100%;
+}
+
+.hero-text h1{
+    font-size:46px;
+    line-height:60px;
+}
+
+.hero img{
+    width:300px;
+    margin-top:40px;
+}
+
+nav{
+    display:none;
+}
+
+.newsletter input{
+    margin-bottom:15px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">E-Commerce</div>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Categories</a>
+    <a href="#">Offers</a>
+    <a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>Discover Amazing Products Online</h1>
+
+<p>
+Explore trending gadgets, fashion, electronics, accessories,
+and lifestyle products with fast delivery and secure payments.
+</p>
+
+<div class="hero-buttons">
+    <button class="shop-btn">Shop Now</button>
+    <button class="offer-btn">Explore</button>
+</div>
+
+</div>
+
+<img src="https://cdn-icons-png.flaticon.com/512/869/869636.png" alt="Shopping">
+
+</section>
+
+<section class="features">
+
+<div class="feature-card">
+    <h3>🚚 Free Delivery</h3>
+    <p>Fast and secure delivery on all orders across India.</p>
+</div>
+
+<div class="feature-card">
+    <h3>💳 Secure Payment</h3>
+    <p>Trusted payment gateway with easy checkout process.</p>
+</div>
+
+<div class="feature-card">
+    <h3>🔥 Daily Deals</h3>
+    <p>Get exciting offers and discounts every single day.</p>
+</div>
+
+<div class="feature-card">
+    <h3>⭐ Premium Quality</h3>
+    <p>High quality branded products with warranty support.</p>
+</div>
+
+</section>
+
+<h2 class="section-title">Trending Products</h2>
+
+<section class="products">
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+
+<div class="product-content">
+
+<h3>Nike Running Shoes</h3>
+
+<div class="rating">★★★★★</div>
+
+<p class="description">
+Comfortable lightweight running shoes designed for performance and style.
+</p>
+
+<div class="price">₹2,999</div>
+
+<button>Add to Cart</button>
+
+</div>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+
+<div class="product-content">
+
+<h3>Smart Watch Pro</h3>
+
+<div class="rating">★★★★☆</div>
+
+<p class="description">
+Track fitness, notifications, heart rate, and more with modern smartwatch features.
+</p>
+
+<div class="price">₹4,499</div>
+
+<button>Add to Cart</button>
+
+</div>
+
+</div>
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+
+<div class="product-content">
+
+<h3>iPhone Smartphone</h3>
+
+<div class="rating">★★★★★</div>
+
+<p class="description">
+Powerful smartphone with premium display, amazing camera, and long battery life.
+</p>
+
+<div class="price">₹74,999</div>
+
+<button>Add to Cart</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="categories">
+
+<h2 class="section-title">Shop By Categories</h2>
+
+<div class="category-grid">
+
+<div class="category-card">
+    <h1>📱</h1>
+    <h3>Electronics</h3>
+</div>
+
+<div class="category-card">
+    <h1>👟</h1>
+    <h3>Fashion</h3>
+</div>
+
+<div class="category-card">
+    <h1>⌚</h1>
+    <h3>Accessories</h3>
+</div>
+
+<div class="category-card">
+    <h1>💻</h1>
+    <h3>Computers</h3>
+</div>
+
+</div>
+
+</section>
+
+<section class="newsletter">
+
+<h2>Subscribe to Our Newsletter</h2>
+
+<p>
+Get updates about new products, special offers, and exclusive discounts.
+</p>
+
+<input type="email" placeholder="Enter your email">
+
+<button>Subscribe</button>
+
+</section>
+
+<footer>
+
+<div class="footer-grid">
+
+<div class="footer-box">
+    <h3>About Us</h3>
+    <p>
+        We provide top-quality products with secure shopping
+        experience and fast delivery services.
+    </p>
+</div>
+
+<div class="footer-box">
+    <h3>Quick Links</h3>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Offers</a>
+    <a href="#">Support</a>
+</div>
+
+<div class="footer-box">
+    <h3>Customer Support</h3>
+    <p>Email: support@ecommerce.com</p>
+    <p>Phone: +91 9876543210</p>
+    <p>Available: 24/7</p>
+</div>
+
+</div>
+
+<div class="copyright">
+    © 2026 E-Commerce Website | All Rights Reserved
+</div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Dependencies
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# YOLOv8 model weights (large binary files)
+*.pt
+*.onnx
+
+# Java / Maven
+target/
+*.class
+*.jar
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
